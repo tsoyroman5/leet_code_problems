@@ -1,0 +1,27 @@
+const nums = [1, 1, 1, 2, 2, 3]
+
+function removeDuplicates(nums) {
+  if (nums.length === 0) return 0;
+  let counter = 1;
+  let slow = 0;
+
+  for (let fast = 1; fast < nums.length; fast++) {
+    if (nums[slow] !== nums[fast]) {
+      if (counter > 2) {
+        slow -= counter - 2
+      }
+      counter = 1;
+    } else {
+      counter++;
+    }
+    
+    slow++;
+    nums[slow] = nums[fast]; 
+  }
+
+  return counter > 2 ? slow + 1 - (counter - 2) : slow + 1;
+}
+
+const res = removeDuplicates(nums);
+console.log(nums);
+console.log(res)
